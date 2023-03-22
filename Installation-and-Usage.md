@@ -49,7 +49,7 @@ Now, it's possible to connect through the proxy. By default, Supavisor listens o
 ```
 psql postgresql://postgres.dev_tenant:postgres@localhost:7654/postgres
 ```
-> :warning: The tenant's ID is incorporated into the username and separated by the `.` symbol. For instance, for the username `some_username` belonging to the tenant some_tenant, the modified username will be `some_username.some_tenant`. This approach enables the system to support multi-tenancy on a single IP address.
+> :warning: The tenant's ID is incorporated into the username and separated by the `.` symbol. For instance, for the username `some_username` belonging to the tenant `some_tenant`, the modified username will be `some_username.some_tenant`. This approach enables the system to support multi-tenancy on a single IP address.
 
 ### delete tenant:
 
