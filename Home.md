@@ -1,1 +1,1 @@
-Welcome to the supavisor wiki!
+[Installation and Usage](https://github.com/supabase/supavisor/wiki/Installation-and-Usage)
