@@ -35,7 +35,7 @@ curl -X PUT \
   --data-raw '{
   "tenant": {
       "db_host": "localhost",
-      "db_port": 6432,
+      "db_port": 5432,
       "db_user": "postgres",
       "db_database": "postgres",
       "db_password": "postgres",
