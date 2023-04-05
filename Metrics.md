@@ -13,16 +13,12 @@ The exposed metrics include the following:
 - Phoenix
 - Ecto
 - System monitoring metrics:
-
   - CPU utilization
   - RAM usage
   - Load average (LA)
 - Pool checkout queue time
-
 - Number of connected clients
-
 - Query duration and query counts
-
 - Network usage for client sockets and database sockets
 
 ### Usage
