@@ -11,7 +11,7 @@ docker-compose -f ./dev/docker-compose.db.yml up
 Next, apply migrations:
 
 ```
-mix ecto.migrate --prefix supavisor --log-migrator-sql
+mix ecto.migrate --prefix _supavisor --log-migrator-sql
 ```
 
 ## Usage
@@ -61,3 +61,5 @@ curl -X DELETE \
   --header 'Accept: application/json' \
   --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNjQ1MTkyODI0LCJleHAiOjE5NjA3Njg4MjR9.M9jrxyvPLkUxWgOYSf5dNdJ8v_eRrq810ShFRT8N-6M'
 ```
+
+API documentation can be found at [http://localhost:4000/swaggerui](http://localhost:4000/swaggerui)
