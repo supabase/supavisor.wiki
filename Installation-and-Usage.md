@@ -34,12 +34,17 @@ curl -X PUT \
   --header 'Content-Type: application/json' \
   --data-raw '{
   "tenant": {
-      "db_host": "localhost",
-      "db_port": 6432,
-      "db_user": "postgres",
-      "db_database": "postgres",
-      "db_password": "postgres",
-      "pool_size": 20
+    "db_host": "localhost",
+    "db_port": 6432,
+    "db_database": "postgres",
+    "users": [
+      {
+        "db_user": "postgres",
+        "db_password": "postgres",
+        "pool_size": 20,
+        "mode_type": "transaction"
+      }
+    ]
   }
 }'
 ```
