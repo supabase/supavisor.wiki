@@ -37,6 +37,7 @@ curl -X PUT \
     "db_host": "localhost",
     "db_port": 6432,
     "db_database": "postgres",
+    "ip_version": "auto", // v4 || v6
     "users": [
       {
         "db_user": "postgres",
