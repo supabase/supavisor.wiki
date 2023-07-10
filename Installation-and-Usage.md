@@ -38,6 +38,9 @@ curl -X PUT \
     "db_port": 6432,
     "db_database": "postgres",
     "ip_version": "auto", // v4 || v6
+    "upstream_ssl": true, // true | false
+    "upstream_verify": "peer", // "none" | "peer"
+    "upstream_tls_ca": "-----BEGIN CERTIFICATE-----\nblalblalblablalblalblaba\n-----END CERTIFICATE-----\n",
     "users": [
       {
         "db_user": "postgres",
