@@ -37,26 +37,29 @@ curl -X PUT \
     "db_host": "localhost",
     "db_port": 6432,
     "db_database": "postgres",
-    "ip_version": "auto", // v4 || v6
-    "upstream_ssl": true, // true | false
+    "ip_version": "auto", // "auto" | v4 | v6
+    "require_user": true, // true | false
+    "upstream_ssl": true, // true | false,
+    "enforce_ssl": false, // true | false,
     "upstream_verify": "peer", // "none" | "peer"
-    "upstream_tls_ca": "-----BEGIN CERTIFICATE-----\nblalblalblablalblalblaba\n-----END CERTIFICATE-----\n",
+    "upstream_tls_ca": "-----BEGIN CERTIFICATE-----\nblalblalblablalblalblaba\n-----END CERTIFICATE-----\n", // ""
     "users": [
       {
         "db_user": "postgres",
         "db_password": "postgres",
         "pool_size": 20,
-        "mode_type": "transaction"
+        "mode_type": "transaction",
+        "pool_checkout_timeout": 100
       }
     ]
   }
 }'
 ```
 
-Now, it's possible to connect through the proxy. By default, Supavisor listens on port 7654:
+Now, it's possible to connect through the proxy. By default, Supavisor uses port `6543` for transaction mode and `5432` for session mode:
 
 ```
-psql postgresql://postgres.dev_tenant:postgres@localhost:7654/postgres
+psql postgresql://postgres.dev_tenant:postgres@localhost:6543/postgres
 ```
 > :warning: The tenant's ID is incorporated into the username and separated by the `.` symbol. For instance, for the username `some_username` belonging to the tenant `some_tenant`, the modified username will be `some_username.some_tenant`. This approach enables the system to support multi-tenancy on a single IP address.
 
@@ -75,7 +78,7 @@ API documentation can be found at [http://localhost:4000/swaggerui](http://local
 
 ### Deploying your app with Fly.io
 
-The `toml.yaml` file should already be in the root directory of Supavisor.
+The `toml.yaml` file should be in the `deploy/fly` directory of Supavisor.
 
 Type the following command in your terminal:
 
