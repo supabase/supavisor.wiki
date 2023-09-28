@@ -8,10 +8,10 @@ docker-compose -f ./docker-compose.db.yml up
 
 > `Supavisor` stores tables in the `supavisor` schema. The schema should be automatically created by the `dev/postgres/00-setup.sql` file. If you encounter issues with migrations, ensure that this schema exists.
 
-Next, apply migrations:
+Next, get dependencies and apply migrations:
 
 ```
-mix ecto.migrate --prefix _supavisor --log-migrator-sql
+mix deps.get && mix ecto.migrate --prefix _supavisor --log-migrator-sql
 ```
 
 ## Usage
